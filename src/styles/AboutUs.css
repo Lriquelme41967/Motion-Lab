@@ -1,0 +1,452 @@
+/* --- Estilos Globales y Contenedor --- */
+.about-us-container {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #1a1a1a;
+  background-color: #f5f5f5;
+  padding: 4rem 2rem;
+  overflow-x: hidden;
+}
+
+/* --- Títulos Principales --- */
+.story-main-title,
+.philosophy-title,
+.visionaries-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: 3rem;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+/* Línea vertical a la izquierda de los títulos */
+.story-main-title::before,
+.philosophy-title::before,
+.visionaries-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-color: #2DD4BF;
+}
+
+/* --- 1. Sección OUR STORY --- */
+.story-section {
+  max-width: 1400px;
+  margin: 0 auto 6rem;
+  position: relative;
+}
+
+.story-accent-line {
+  display: none;
+}
+
+.story-content-wrapper {
+  position: relative;
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-image-container {
+  width: 100%;
+  max-width: 700px;
+  height: 400px;
+  position: relative;
+  overflow: visible;
+  border: 5px solid #2DD4BF;
+  box-shadow: 20px 20px 0 rgba(45, 212, 191, 0.3);
+}
+
+.story-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+}
+
+/* Caja de texto superpuesta */
+.story-text-box {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #2a2a2a;
+  color: #ffffff;
+  padding: 2.5rem 3rem;
+  max-width: 420px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  border-left: 4px solid #2DD4BF;
+}
+
+/* --- 2. Sección OUR PHILOSOPHY --- */
+.philosophy-section {
+  max-width: 1400px;
+  margin: 6rem auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.philosophy-title {
+  margin-bottom: 0;
+}
+
+.philosophy-accent-line {
+  display: none;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+/* Línea vertical decorativa a la derecha */
+.philosophy-grid::after {
+  content: '';
+  position: absolute;
+  right: -2rem;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-color: #2DD4BF;
+}
+
+.philosophy-card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 0;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Línea superior en hover */
+.philosophy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4px;
+  background-color: #2DD4BF;
+  transition: width 0.3s ease;
+}
+
+.philosophy-card:hover::before {
+  width: 100%;
+}
+
+/* Línea inferior */
+.philosophy-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 4px;
+  background-color: #2DD4BF;
+}
+
+.philosophy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(45, 212, 191, 0.2);
+}
+
+.philosophy-icon-wrapper {
+  margin-bottom: 1.5rem;
+  color: #2DD4BF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.philosophy-icon-wrapper svg {
+  width: 50px;
+  height: 50px;
+  stroke-width: 2;
+}
+
+.philosophy-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000000;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.philosophy-card-description {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #666666;
+}
+
+/* --- 3. Sección MEET THE VISIONARIES --- */
+.visionaries-section {
+  max-width: 1400px;
+  margin: 6rem auto 4rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+.visionaries-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.visionaries-title {
+  margin-bottom: 2rem;
+  align-self: flex-start;
+}
+
+.visionaries-full-bio-btn {
+  background-color: #2DD4BF;
+  color: #ffffff;
+  padding: 0.75rem 2rem;
+  border-radius: 0;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.visionaries-full-bio-btn:hover {
+  background-color: #24bca3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(45, 212, 191, 0.3);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  text-align: center;
+}
+
+.team-card {
+  background-color: transparent;
+  padding: 0;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+}
+
+.team-image-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1.5rem;
+  border: 5px solid #2DD4BF;
+  box-shadow: 0 8px 25px rgba(45, 212, 191, 0.3);
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.team-card:hover .team-image-circle {
+  transform: scale(1.08);
+  box-shadow: 0 12px 35px rgba(45, 212, 191, 0.4);
+  border-width: 6px;
+}
+
+.team-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: #000000;
+}
+
+.team-role {
+  font-size: 0.85rem;
+  color: #2DD4BF;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+
+.team-bio-link {
+  display: inline-block;
+  background-color: #2DD4BF;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.team-bio-link:hover {
+  background-color: #24bca3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(45, 212, 191, 0.3);
+}
+
+/* --- Media Queries --- */
+@media (max-width: 1200px) {
+  .philosophy-section,
+  .visionaries-section {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .story-main-title,
+  .philosophy-title,
+  .visionaries-title {
+    font-size: 2rem;
+  }
+
+  .philosophy-grid::after {
+    display: none;
+  }
+
+  .visionaries-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .story-main-title,
+  .philosophy-title,
+  .visionaries-title {
+    font-size: 1.75rem;
+  }
+
+  .story-text-box {
+    position: relative;
+    right: 0;
+    top: 0;
+    transform: none;
+    max-width: 100%;
+    margin: 2.5rem auto 0;
+    width: 90%;
+  }
+
+  .story-image-container {
+    max-width: 100%;
+    box-shadow: 15px 15px 0 rgba(45, 212, 191, 0.3);
+  }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .story-main-title,
+  .philosophy-title,
+  .visionaries-title {
+    font-size: 1.5rem;
+    padding-left: 1rem;
+  }
+
+  .story-main-title::before,
+  .philosophy-title::before,
+  .visionaries-title::before {
+    width: 4px;
+  }
+
+  .visionaries-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .story-image-container {
+    height: 300px;
+    border-width: 4px;
+    box-shadow: 12px 12px 0 rgba(45, 212, 191, 0.3);
+  }
+
+  .story-text-box {
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .team-image-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .philosophy-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us-container {
+    padding: 2rem 1rem;
+  }
+
+  .story-main-title,
+  .philosophy-title,
+  .visionaries-title {
+    font-size: 1.3rem;
+  }
+
+  .story-image-container {
+    height: 250px;
+    border-width: 3px;
+    box-shadow: 10px 10px 0 rgba(45, 212, 191, 0.3);
+  }
+
+  .story-text-box {
+    padding: 1.5rem;
+  }
+
+  .team-image-circle {
+    width: 130px;
+    height: 130px;
+  }
+}

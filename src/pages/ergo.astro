@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/header.jsx';
+import ErgonomicSection from '../components/Ergonomic';
+import SectionFooter from '../components/footer';
+---
+
+<Layout>
+  <SectionHeader client:load />
+  <ErgonomicSection client:load />
+  <SectionFooter client:load />
+</Layout>

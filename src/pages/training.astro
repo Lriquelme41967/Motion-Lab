@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/header.jsx';
+import PerformanceSection from '../components/PerformanceTraining.jsx';
+import SectionFooter from '../components/footer.jsx';
+---
+
+<Layout>
+  <SectionHeader client:load />
+  <PerformanceSection client:load />
+  <SectionFooter client:load />
+</Layout>

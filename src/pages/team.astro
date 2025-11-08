@@ -1,0 +1,15 @@
+---
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/header.jsx'; 
+import TeamSection from '../components/TeamSection.tsx'; 
+---
+
+<Layout title="Motion Lab - Home">
+  <Header client:load /> 
+  <main>
+    
+    <TeamSection client:load /> 
+
+  </main>
+</Layout>

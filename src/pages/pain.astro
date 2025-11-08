@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/header.jsx';
+import PainSection from '../components/ChronicPain.jsx';
+import SectionFooter from '../components/footer.jsx';
+---
+
+<Layout>
+  <SectionHeader client:load />
+  <PainSection client:load />
+  <SectionFooter client:load />
+</Layout>

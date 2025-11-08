@@ -1,0 +1,16 @@
+---
+// src/pages/about.astro
+import Layout from '../layouts/Layout.astro'; // Importa tu layout principal
+import Header from '../components/header'; // Si tu header no está en el layout
+import AboutUsSection from '../components/AboutUsSection.tsx'; // Importa el nuevo componente
+---
+
+<Layout title="About Us - Motion Lab">
+  
+  <Header client:load /> 
+
+  <main>
+    <AboutUsSection client:load />
+    {/* Puedes añadir otras secciones aquí si la página es más larga */}
+  </main>
+</Layout>

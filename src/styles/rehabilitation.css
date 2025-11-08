@@ -1,0 +1,149 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f0f2f5; /* Fondo gris claro para dar contraste */
+  padding: 40px 20px;
+}
+
+/* --- Estilos de la Sección Principal --- */
+.rehab-section {
+  max-width: 1200px;
+  margin: auto;
+  overflow: hidden; /* Clave para que las animaciones no se desborden */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeInDown 1s ease-out;
+}
+.section-header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  color: #1a202c;
+}
+.section-header p {
+  font-size: 1.1rem;
+  color: #4a5568;
+}
+
+/* --- Estilo de las Tarjetas (Glassmorphism) --- */
+.program-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 50px;
+  background: rgba(255, 255, 255, 0.6); /* Fondo semitransparente */
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  backdrop-filter: blur(12px); /* El efecto de desenfoque clave */
+  -webkit-backdrop-filter: blur(12px); /* Para Safari */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+/* Animación escalonada para cada tarjeta */
+.program-card:nth-child(2) { animation-delay: 0.2s; }
+.program-card:nth-child(3) { animation-delay: 0.4s; }
+
+/* --- Efectos Hover --- */
+.program-card:hover {
+  transform: translateY(-10px); /* Eleva la tarjeta */
+  box-shadow: 0 16px 40px 0 rgba(31, 38, 135, 0.15);
+}
+.program-card:hover .card-image-wrapper img {
+  transform: scale(1.05); /* Zoom a la imagen */
+}
+
+/* Layout invertido para tarjetas pares */
+.program-card.reversed {
+  flex-direction: row-reverse;
+}
+
+/* --- Contenido de las Tarjetas --- */
+.card-image-wrapper {
+  flex: 1 1 45%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.card-image-wrapper img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.card-content {
+  flex: 1 1 55%;
+}
+.card-content h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  color: #1a202c;
+}
+
+/* --- Lista de características --- */
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.features-list li { display: flex; align-items: center; gap: 10px; }
+.feature-icon { color: #38b2ac; font-size: 1.2rem; }
+
+/* --- Botón de Llamada a la Acción (CTA) --- */
+.cta-button {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background-color: #38b2ac;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden; /* Oculta la flecha fuera del botón */
+}
+.cta-button .arrow {
+  transition: transform 0.3s ease;
+  transform: translateX(-20px);
+  opacity: 0;
+}
+.cta-button:hover {
+  background-color: #319795;
+  box-shadow: 0 4px 15px rgba(56, 178, 172, 0.4);
+}
+.cta-button:hover .arrow {
+  transform: translateX(0); /* Muestra la flecha al pasar el cursor */
+  opacity: 1;
+}
+
+/* --- Definición de Animaciones --- */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsividad para Móviles y Tablets --- */
+@media (max-width: 992px) {
+  .program-card, .program-card.reversed {
+    flex-direction: column; /* Apila los elementos verticalmente */
+    text-align: center;
+  }
+  .features-list { justify-content: center; }
+}
